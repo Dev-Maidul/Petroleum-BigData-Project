@@ -1,0 +1,90 @@
+Petroleum Production Big Data:
+Preprocessing, Processing, and Visualization
+
+Course: Big Data in Petroleum Engineering
+
+Student Name:
+Student ID:
+Date:
+
+# 2. Dataset Description
+
+The dataset used in this project is a large petroleum-production dataset designed for petroleum engineering data-analysis practice. The dataset file size is approximately 220 MB and contains around 442,337 rows of daily production records collected from multiple petroleum fields. The data includes production information from several Norwegian offshore petroleum fields such as Ekofisk, Oseberg, Grane, Valhall, Statfjord, and others.
+
+The dataset contains multiple categories of variables including production variables, operational variables, pressure-related variables, and engineering indicators. Major production variables include oil production (`oil_sm3_day`), gas production (`gas_sm3_day`), and water production (`water_sm3_day`). Operational and engineering-related variables include choke percentage, pump current, temperature, bottom-hole pressure (`bhp_bar`), wellhead pressure (`whp_bar`), tubing pressure, water cut, and gas-oil ratio (GOR).
+
+The dataset also contains well identifiers, field names, operational status information, event notes, and quality-control indicators. These variables support engineering analysis, anomaly detection, production trend analysis, and production-behavior interpretation.
+
+This dataset is described as a teaching-expanded dataset rather than a direct operational export from a petroleum company database. The dataset was developed using public Norwegian petroleum-production data and the Equinor Volve field dataset as the primary reference context. Additional synthetic expansion and teaching-oriented modifications were included to support classroom exercises involving preprocessing, feature engineering, visualization, and engineering interpretation.
+
+Several intentional data-quality challenges are included in the dataset, such as missing values, duplicate records, mixed date formats, negative production values, shut-in periods, and operational anomalies. These issues make the dataset suitable for realistic petroleum big-data preprocessing and engineering-analysis practice.
+
+3. Data Preprocessing
+The preprocessing stage was performed to improve data quality and prepare the dataset for petroleum engineering analysis and visualization. Since the dataset contains operational and engineering information collected from multiple wells and fields, careful preprocessing was required before performing feature engineering and interpretation.
+
+The dataset initially contained several missing values in both production-related and pressure-related variables. Missing-value analysis showed that the `production_date` column and derived temporal columns contained missing records due to invalid or mixed date formats. In addition, some engineering variables such as `tubing_pressure_bar`, `gas_sm3_day`, and `water_sm3_day` also contained missing values. A missing-value summary table was generated and exported for documentation purposes. Missing values were analyzed carefully rather than removed automatically because some missing records may represent operational interruptions, sensor issues, or incomplete field reporting.
+
+Duplicate-record analysis identified exact duplicate rows within the dataset. These duplicate records may have resulted from repeated logging, data integration issues, or data expansion processes used in the teaching dataset. The total number of duplicate rows was reported before cleaning, and only exact duplicate rows were removed from the dataset. No partial records or suspicious engineering records were deleted automatically.
+
+The `production_date` column initially contained mixed date formats and invalid date values. Therefore, the column was converted into proper datetime format using pandas datetime parsing with `errors='coerce'`. Invalid date records were converted into `NaT` values for easier identification and tracking. Additional temporal variables such as year, month, day, and year-month were later created to support aggregation and time-series analysis.
+
+Negative production values were also detected during preprocessing. The analysis identified multiple records with negative oil-production values, while gas and water production remained mostly non-negative. Negative production values may indicate reporting inconsistencies, operational corrections, sensor problems, or preprocessing artifacts. These records were flagged as anomalies instead of being deleted directly.
+
+Zero-production records were analyzed separately to identify possible shut-in periods and operational interruptions. The analysis detected several records where oil, gas, and water production were simultaneously equal to zero. Most of these records were associated with a `shut_in` operational status, suggesting realistic operational shutdown behavior rather than invalid data. These records were preserved for engineering interpretation.
+
+Pressure-quality analysis was also performed for variables including bottom-hole pressure (`bhp_bar`), wellhead pressure (`whp_bar`), and tubing pressure (`tubing_pressure_bar`). The dataset contained some missing pressure values but no major negative or physically unrealistic pressure readings. Pressure-quality records were flagged for further engineering review.
+
+Throughout the preprocessing workflow, suspicious engineering records and operational anomalies were flagged instead of blindly removed. This approach helps preserve realistic operational behavior and supports more reliable engineering interpretation during later stages of the analysis.
+
+# 4. Feature Engineering
+
+Feature engineering was performed to create additional petroleum engineering variables and improve the analytical value of the dataset. Several important production-related and engineering-related features were calculated using the cleaned production data. These engineered variables were later used for trend analysis, visualization, correlation analysis, and engineering interpretation.
+
+The first engineered variable was total liquid production, calculated as the sum of daily oil production and daily water production. This variable provides an overall measure of total liquid output from each well and is useful for comparing production behavior across wells and fields.
+
+total_liquid_sm3 = oil_sm3_day + water_sm3_day
+
+Water cut was also recalculated using oil and water production values. Water cut represents the fraction of produced liquid that consists of water and is an important indicator of reservoir maturity and production efficiency. Increasing water cut may indicate water breakthrough, reservoir depletion effects, or declining hydrocarbon productivity.
+
+water_cut = \frac{water_sm3_day}{oil_sm3_day + water_sm3_day + 10^{-6}}
+
+The gas-oil ratio (GOR) was calculated to evaluate the relationship between gas production and oil production. GOR is commonly used in petroleum engineering to monitor reservoir behavior, gas-cap effects, and production performance.
+
+GOR = \frac{gas_sm3_day}{oil_sm3_day + 10^{-6}}
+
+The calculated values for total liquid, water cut, and GOR were compared against the existing dataset values. Most recalculated values showed close agreement with the provided values, although some differences were observed due to rounding effects, anomalous production records, and low-production edge cases.
+
+A 7-day rolling average for oil production was also created for each well using groupby and rolling window operations. Rolling averages help smooth short-term production fluctuations and provide clearer production trends compared to raw daily production data. This approach is commonly used in petroleum production surveillance and time-series analysis.
+
+Well-level summary statistics were generated using aggregation functions including mean, maximum, minimum, sum, and standard deviation for major production variables such as oil, gas, water, and total liquid production. These summaries provide a comparative overview of well performance and help identify high-producing or unstable wells.
+
+Field-level monthly aggregation was also performed using field names and year-month grouping. Monthly aggregation allows production trends to be analyzed at a broader operational scale and helps identify production decline, water-production behavior, and field-level variability over time.
+
+The engineered variables and aggregated summaries significantly improved the analytical capability of the dataset and supported later visualization and engineering interpretation tasks.
+
+
+# 4. Feature Engineering
+
+Feature engineering was conducted to create additional petroleum engineering variables and improve the analytical value of the production dataset. Several important features were calculated from the cleaned production data to support engineering interpretation, visualization, and trend analysis.
+
+One of the primary engineered variables was total liquid production, which was calculated as the sum of oil production and water production for each record. This variable provides an overall representation of total liquid output from a well and helps compare production behavior among wells and fields.
+
+total_liquid_sm3 = oil_sm3_day + water_sm3_day
+
+Water cut was also recalculated using oil and water production values. Water cut is an important petroleum engineering indicator that measures the proportion of water in the produced liquid stream. Higher water-cut values may indicate mature reservoir conditions, water breakthrough, or declining oil-production efficiency.
+
+water_cut = \frac{water_sm3_day}{oil_sm3_day + water_sm3_day + 10^{-6}}
+
+The gas-oil ratio (GOR) was calculated to analyze the relationship between gas production and oil production. GOR is commonly used in production engineering to monitor reservoir performance and gas-production behavior.
+
+GOR = \frac{gas_sm3_day}{oil_sm3_day + 10^{-6}}
+
+The recalculated total liquid, water cut, and GOR values were compared with the existing dataset values. Most calculated values showed close agreement with the provided variables, while some differences were observed due to anomalous records, rounding differences, and low-oil-production edge cases.
+
+A 7-day rolling average of oil production was created for each well using groupby and rolling-window operations. Rolling averages were used to smooth short-term fluctuations and better visualize long-term production trends. This approach helps reduce noise in daily production data and is commonly applied in petroleum production surveillance.
+
+Well-level summary statistics were generated for key production variables including oil, gas, water, and total liquid production. Statistical measures such as mean, maximum, minimum, total sum, and standard deviation were calculated for each well. These summaries helped identify high-producing wells, unstable production behavior, and variations among wells.
+
+Monthly field-level aggregation was also performed using field names and year-month grouping. This aggregation provided a broader production overview by summarizing oil, gas, and water production at the field scale over time. Monthly aggregation supports analysis of production decline trends, field maturity behavior, and operational performance differences among petroleum fields.
+
+Overall, the feature-engineering process improved the usability of the dataset and created several engineering-focused variables that were later used for visualization, anomaly analysis, and engineering interpretation.

@@ -1,0 +1,328 @@
+
+
+# 2. Dataset Description
+
+Write about:
+
+* dataset size
+* rows/columns
+* petroleum fields
+* production variables
+* engineering variables
+* teaching-expanded dataset nature
+
+---
+
+# 3. Data Preprocessing
+
+Discuss:
+
+* missing values
+* duplicate removal
+* date parsing
+* negative production
+* zero production
+* pressure quality
+
+Mention:
+
+> anomalies were flagged instead of blindly removed
+
+VERY important.
+
+---
+
+# 4. Feature Engineering
+
+Discuss:
+
+* total liquid
+* water cut
+* GOR
+* rolling averages
+* well summaries
+* monthly aggregation
+
+---
+
+# 5. Visualization Section
+
+Insert all 7 figures.
+
+For EACH figure:
+
+* figure number
+* caption
+* 2–4 lines interpretation
+
+Example:
+
+```text id="v5gnh5"
+Figure 1 shows oil production trends for selected wells. 
+Several wells exhibit declining production behavior and short-term fluctuations.
+```
+
+---
+
+# 6. Results and Discussion
+
+Discuss:
+
+* top producing wells
+* top producing fields
+* water-cut behavior
+* production instability
+* operational anomalies
+* pressure relationships
+
+⚠️ Use cautious engineering language.
+
+---
+
+# 7. Self-Defined Engineering Question
+
+Use your prepared section:
+
+```text id="exiqrn"
+Does increasing water cut appear to reduce oil-production performance?
+```
+
+---
+
+# 8. Limitations
+
+Use your prepared 7 limitations.
+
+---
+
+# 9. Conclusion
+
+Keep concise.
+
+Example structure:
+
+```text id="ic3snv"
+- preprocessing completed successfully
+- engineering features generated
+- production trends analyzed
+- anomalies identified
+- visualization supported interpretation
+- additional reservoir data needed for stronger conclusions
+```
+
+---
+
+# 10. References
+
+Use the references from project PDF. 
+
+Include:
+
+* Equinor Volve
+* Norwegian Offshore Directorate
+* pandas documentation
+
+---
+
+# PART 2 — README.md
+
+Create file:
+
+```text id="cq6u4z"
+README.md
+```
+
+inside root folder.
+
+---
+
+# README Template
+
+```markdown id="p1q2jz"
+# Petroleum Production Big Data Project
+
+## Project Overview
+This project performs petroleum production data preprocessing, feature engineering, visualization, and engineering interpretation using a large petroleum production dataset.
+
+## Project Structure
+
+- code/
+- notebooks/
+- outputs/
+- figures/
+- report/
+
+## Main Tasks
+- Data preprocessing
+- Missing value analysis
+- Duplicate handling
+- Feature engineering
+- Production trend analysis
+- Correlation analysis
+- Engineering interpretation
+
+## Technologies Used
+- Python
+- pandas
+- NumPy
+- matplotlib
+- seaborn
+- Jupyter Notebook
+
+## Output Files
+- cleaned_production_data.csv
+- well_summary.csv
+- field_monthly_summary.csv
+- anomaly_summary.csv
+
+## How to Run
+1. Open notebooks in VS Code or Jupyter Notebook
+2. Install required libraries
+3. Run notebooks sequentially
+
+## Author
+Your Name
+```
+
+---
+
+# PART 3 — AI Assistance Statement
+
+⚠️ VERY IMPORTANT
+
+Teacher explicitly requested this IF AI used. 
+
+Since you used ChatGPT:
+YES, include it.
+
+---
+
+# Create File
+
+```text id="0h30w3"
+ai_assistance_statement.md
+```
+
+---
+
+# AI Statement Template
+
+```markdown id="2c4up0"
+# AI Assistance Statement
+
+AI tools were used during this project as coding and learning assistants.
+
+ChatGPT was used for:
+- explaining project requirements
+- assisting with pandas preprocessing workflows
+- debugging and improving Python code
+- suggesting visualization structures
+- improving report wording and engineering discussion structure
+
+All code was executed, verified, and interpreted by the student.
+
+Engineering conclusions and interpretations were reviewed and validated based on the actual dataset outputs and generated figures.
+```
+
+---
+
+# PART 4 — FINAL FOLDER STRUCTURE
+
+Your final project should look like:
+
+```text id="zt4fe6"
+Petroleum_Big_Data_Project/
+│
+├── code/
+│   ├── 1_data_preprocessing.py
+│   ├── 2_data_processing.py
+│   └── 3_visualization.py
+│
+├── notebooks/
+│   ├── 01_data_loading_and_preprocessing.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_visualization.ipynb
+│   └── 04_engineering_interpretation_and_report.ipynb
+│
+├── outputs/
+│   ├── cleaned_production_data.csv
+│   ├── well_summary.csv
+│   ├── field_monthly_summary.csv
+│   ├── anomaly_summary.csv
+│   ├── preprocessing_summary.csv
+│   └── missing_value_summary.csv
+│
+├── figures/
+│   ├── fig1_oil_trend.png
+│   ├── fig2_water_cut_trend.png
+│   ├── fig3_phase_production.png
+│   ├── fig4_oil_boxplot.png
+│   ├── fig5_correlation_heatmap.png
+│   ├── fig6_anomaly_plot.png
+│   └── fig7_field_monthly_summary.png
+│
+├── report/
+│   └── report.pdf
+│
+├── README.md
+└── ai_assistance_statement.md
+```
+
+---
+
+# MOST IMPORTANT NEXT STEP
+
+⚠️ Before final submission:
+
+You STILL need:
+
+```text id="m5b7m0"
+code/
+├── 1_data_preprocessing.py
+├── 2_data_processing.py
+└── 3_visualization.py
+```
+
+These are REQUIRED by project instructions. 
+
+---
+
+# Recommended Easy Method
+
+From VS Code:
+
+```text id="7v5v3x"
+Notebook → Export → Python Script
+```
+
+Export:
+
+* preprocessing notebook
+* feature engineering notebook
+* visualization notebook
+
+Then rename them properly.
+
+VERY easy.
+
+---
+
+# Your Task Now
+
+Complete:
+
+* README
+* AI statement
+* report draft
+* export `.py` files
+
+Then tell me:
+
+> "Ready for final submission review"
+
+Then I’ll help you do:
+
+* final quality checklist
+* grading optimization
+* submission safety check
+* common mistake prevention
