@@ -1,0 +1,14 @@
+# Large datasets
+data/*.csv
+outputs/*.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual env
+venv/
+.env
